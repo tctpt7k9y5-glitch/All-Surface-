@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enquire | All Surface Pressure Washing</title>
+<meta name="claude:search" content="All Surface Pressure Washing website, enquire page. Minimal black and blue design in a refined serif style. Pressure washing, soft washing, window cleaning and gutter cleaning, with before and after photos and a free quote form.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img class="mark" src="assets/mark.jpg" alt="" width="46" height="45"><span>All Surface Pressure Washing</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="before-after.html">Before and after</a><a href="enquire.html" aria-current="page">Enquire</a></nav>
+    <a class="btn solid sm" href="enquire.html">Free quote</a>
+  </div>
+</header>
+<main>
+<div class="phead"><div class="wrap"><h1>Get a free quote</h1><p>Fill in the form and we’ll call or text you back with a quote.</p></div></div>
+<div class="wrap"><div class="enq">
+  <div class="contact">
+    <p>Call</p><a class="big" href="tel:+61424976747">0424 976 747</a>
+    <p>Based in</p><span class="big">Sydney</span><div class="socials">
+      <a class="btn ghost sm" href="https://www.instagram.com/asp_pressurewashing" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost sm" href="https://www.facebook.com/search/top?q=All%20Surface%20Pressure%20Washing" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+  <form id="f" novalidate>
+    <div class="two">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <div class="two">
+      <label>Your suburb<input name="suburb" autocomplete="address-level2"></label>
+      <label>What do you need?
+      <select name="service"><option>Pressure washing</option><option>Soft washing</option><option>Window cleaning</option><option>Gutter cleaning</option><option>More than one service</option></select>
+      </label>
+    </div>
+    <label>Anything else we should know?<textarea name="message"></textarea></label>
+    <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn solid" type="submit">Send enquiry</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div>Based in Sydney<br>0424 976 747</div>
+    <div class="links">
+      <a href="https://www.instagram.com/asp_pressurewashing" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/search/top?q=All%20Surface%20Pressure%20Washing" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbwoADnbkkBACICEaS_OFN2FMwWCxG2OSXkvAnCMicpzXFaf-9qyNwST2tlvaSqE0UYpAw/exec';
+  var NUMBER='+61424976747';
+  var f=document.getElementById('f'),msg=document.getElementById('msg');
+  function show(t,err){msg.textContent=t;msg.className=err?'err':''}
+  function text(d){return 'Hi, I\u2019d like a free quote.\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nSuburb: '+d.get('suburb')+'\nService: '+d.get('service')+(d.get('message').trim()?'\nDetails: '+d.get('message'):'')}
+  function sms(d){window.location.href='sms:'+NUMBER+'?&body='+encodeURIComponent(text(d));show('Your messages app should open with your enquiry ready to send. If it doesn\u2019t, call us on 0424 976 747.')}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    if(d.get('website'))return;
+    if(!d.get('name').trim()||!d.get('phone').trim()){show('Enter your name and phone number.',true);return}
+    if(!ENDPOINT){sms(d);return}
+    show('Sending\u2026');
+    fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(d)})
+      .then(function(r){return r.json()})
+      .then(function(j){if(!j.ok)throw 0;f.reset();show('Thanks, we\u2019ve got your enquiry and will be in touch soon.')})
+      .catch(function(){sms(d)});
+  });
+})();
+</script>
+</body>
+</html>
